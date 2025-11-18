@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python virtual env
+.venv/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor directories and files
+.vscode/
+*.swp
