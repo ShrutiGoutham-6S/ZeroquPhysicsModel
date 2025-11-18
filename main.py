@@ -385,9 +385,23 @@ def main_workflow():
     print(f"Excel saved: {output_excel}")
 
     # --- Prepare JSON summary (list-of-objects) and print to stdout ---
-    json_payload = {"results": json_results}
-    print("\n--- JSON summary (full results) ---")
-    print(json.dumps(json_payload, indent=2))
+    summary_payload = {"results": json_results}
+    print("\n--- JSON summary (results) ---")
+    print(json.dumps(summary_payload, indent=2))
+
+    # --- Prepare full sheet-level JSON payload and print it ---
+    # Inputs as key:value
+    inputs_payload = {k: (v if not isinstance(v, (np.floating, np.integer)) else float(v)) for k, v in config.items()}
+    bseries_payload = bseries_df.to_dict(orient='records')
+    sheets_payload = {
+        "Inputs": inputs_payload,
+        "BSeries": bseries_payload,
+        "Resistance": resistance_rows,
+        "PropMatch": propmatch_rows,
+        "Outputs": outputs_rows
+    }
+    print("\n--- JSON payload (sheet-level data) ---")
+    print(json.dumps(sheets_payload, indent=2, default=str))
 
     # --- Plot the power curves and save PNG ---
     # Construct arrays for plotting (use NaN-safe plotting)
